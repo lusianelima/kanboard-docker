@@ -1,0 +1,23 @@
+# Arquivos que o "docker build" deve ignorar (não entram na imagem).
+
+# Histórico do Git
+.git
+kanboard/.git
+
+# Documentação deste trabalho
+prints
+*.md
+
+# Dados criados na Etapa 1: o container deve começar com um banco novo.
+# O data/.htaccess continua sendo copiado, pois impede baixar o banco pela web.
+kanboard/data/*.sqlite*
+kanboard/data/cache
+kanboard/data/files
+
+# Partes do repositório original que a aplicação não usa para rodar
+kanboard/Dockerfile
+kanboard/docker
+kanboard/docker-compose*.yml
+kanboard/.devcontainer
+kanboard/.github
+kanboard/tests
