@@ -256,4 +256,53 @@ só e ficou registrado no Dockerfile.
 
 ## Etapa 4 — Teste em ambiente independente
 
-_(pendente)_
+### 4.1 Ambiente do teste
+
+O teste foi feito em uma segunda máquina virtual, `teste-sd`, criada do zero só para isso:
+
+- VirtualBox, Debian 13 sem interface gráfica, 1 GB de RAM, 2 CPUs e disco de 12 GB.
+- Instalados apenas o **Docker** e o **Git**. Não foram instalados PHP, Apache nem banco de dados.
+- Nenhum arquivo foi copiado do ambiente de desenvolvimento: o projeto veio do GitHub.
+
+```bash
+sudo apt update
+sudo apt install -y docker.io docker-cli docker-buildx git
+sudo usermod -aG docker $USER
+```
+
+### 4.2 Passos executados
+
+Antes de começar, `docker images` mostrou a lista vazia. Depois foram seguidos os passos do README:
+
+```bash
+git clone https://github.com/lusianelima/kanboard-docker.git
+cd kanboard-docker
+docker build -t kanboard-sd:1.0 .
+docker run -d --name kanboard -p 8080:80 -v kanboard_data:/var/www/html/data kanboard-sd:1.0
+docker ps
+```
+
+### 4.3 Resultado
+
+- A imagem foi construída sem erros e sem nenhuma alteração no projeto, com os mesmos **535 MB** da Etapa 2.
+- O container ficou com status **Up**, e o Kanboard abriu em http://localhost:8080.
+- O banco começou vazio, e foi possível entrar, criar um projeto e criar tarefas.
+
+### 4.4 Evidências
+
+VM sem nenhuma imagem e o `git clone` do repositório:
+
+![Lista de imagens vazia e git clone](prints/etapa4-clone.png)
+
+Fim da construção da imagem:
+
+![Fim do docker build na VM limpa](prints/etapa4-build.png)
+
+Kanboard rodando na VM `teste-sd`, com o `docker ps` ao lado:
+
+![Kanboard rodando na VM limpa](prints/etapa4-container.png)
+
+### 4.5 Conclusão
+
+A aplicação funcionou em um ambiente novo usando apenas o Docker e os arquivos do repositório. As configurações
+manuais da Etapa 1 (baixar o PHP, editar o `php.ini`, ativar extensões) não precisaram ser repetidas.
