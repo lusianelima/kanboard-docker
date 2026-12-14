@@ -1,7 +1,7 @@
 # Mini-relatório técnico — Containerização do Kanboard
 
 **Disciplina:** Sistemas Distribuídos — Projeto Final
-**Aluna:** Lusiane
+**Aluna:** Lusiane Alexandre
 **Aplicação:** Kanboard v1.2.58
 
 ---
